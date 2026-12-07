@@ -8,8 +8,12 @@ const run = Date.now().toString(36);
 const ong = { name: `ONG Demo ${run}`, email: `contato-${run}@ong-exemplo.test`, whatsapp: "00900000001", city: "Florianópolis", uf: "SC" };
 const caso = { title: `Cão atropelado ${run}`, description: "Precisa de cirurgia na pata traseira.", value: "120,50" };
 
-/* Falha com qualquer violação WCAG 2.x A ou AA na tela atual; o app não tem tema escuro próprio, por isso só o claro */
+/* Falha com qualquer violação WCAG 2.x A ou AA na tela atual; o app não tem tema escuro próprio, por isso só o claro.
+   Confere também que a tela não rola para o lado (#44), nos dois projetos (computador e celular) */
 async function semViolacoes(page, tela) {
+  /* clientWidth, e não window.innerWidth: no celular emulado o Chrome afasta o zoom e o innerWidth cresce junto com o conteúdo largo */
+  const largura = await page.evaluate(() => ({ conteudo: document.documentElement.scrollWidth, janela: document.documentElement.clientWidth }));
+  expect(largura.conteudo, `${tela}: a página rola para o lado em ${largura.janela} px`).toBeLessThanOrEqual(largura.janela);
   const { violations } = await new AxeBuilder({ page }).withTags(["wcag2a", "wcag2aa", "wcag21a", "wcag21aa"]).analyze();
   expect(violations.map((v) => `${tela}: ${v.id} (${v.nodes.length})`)).toEqual([]);
 }
