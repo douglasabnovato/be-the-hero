@@ -338,7 +338,7 @@ No Windows com Node 24, `npm ci` na API já funciona sem as ferramentas de C++: 
 
 ## Estado e próximos passos (19/11/2026, conferido em 07/12/2026)
 
-Projeto de estudo (N1): 9 de 10 critérios aplicáveis atendidos. Finalizado: sim. O critério 9 espera só o histórico dos bancos (#17, responsável). Os 2 alertas do Dependabot no app móvel (16/11/2026) estão aceitos na [ADR-06](docs/adr/0006-aceitar-alertas-de-desenvolvimento-do-dependabot.md), porque ficam nas ferramentas de build e de teste e não entram no app. A `master` está protegida, com os 4 jobs do CI exigidos.
+Projeto de estudo (N1): 9 de 10 critérios aplicáveis atendidos. Finalizado: sim. O critério 9 espera só o histórico dos bancos (#17, responsável). Alertas do Dependabot no app móvel: a [ADR-06](docs/adr/0006-aceitar-alertas-de-desenvolvimento-do-dependabot.md) aceitou 2 em 16/11/2026, mas em 07/12/2026 há **5 alertas abertos**, todos no `mobile/package-lock.json`: `cross-spawn` (1 alto, de 05/12), `minimatch` (1 alto e 1 médio, de 01/12, e 1 médio, de 16/11) e `glob` (1 médio, de 01/12). O `deepmerge` não está mais entre eles. A decisão sobre os novos é do responsável. A `master` está protegida, com os 4 jobs do CI exigidos.
 
 **O que foi feito**
 - Versão 2.0: rota que expunha os IDs de acesso removida, sessão com token e app voltando a compilar (#9).
@@ -349,10 +349,10 @@ Projeto de estudo (N1): 9 de 10 critérios aplicáveis atendidos. Finalizado: si
 - Tudo isso está na `master` desde 19/11/2026 (PR #43, `b45deb2`; [run 44526388198](https://github.com/douglasabnovato/be-the-hero/actions/runs/44526388198) com os 4 jobs verdes).
 
 **O que queremos fazer**
-- Os 2 alertas que restam no app (`minimatch` e `deepmerge`) estão na [ADR-06](docs/adr/0006-aceitar-alertas-de-desenvolvimento-do-dependabot.md); revisar na migração para o Expo 58.
+- Os 5 alertas abertos do app (07/12/2026): decidir os 4 novos, ampliando a [ADR-06](docs/adr/0006-aceitar-alertas-de-desenvolvimento-do-dependabot.md) ou com uma ADR nova (responsável); revisar todos na migração para o Expo 58.
 - #33 Abrir o app móvel no emulador com a seed de demonstração.
 - #44 Conferir as telas web na largura de celular com o axe.
-- **Com o responsável** (`depende-do-responsavel`): #15 decidir a publicação no Render; #17 decidir o histórico com os bancos.
+- **Com o responsável** (`depende-do-responsavel`): #15 decidir a publicação no Render; #17 decidir o histórico com os bancos; #31 (mesclar o ciclo de 16/11 na `master`) está cumprida pelo PR #43 e fica para ele fechar.
 - Fora do N1 (fechadas como não planejadas em 18/11/2026): filtro por UF no app (#18) e editar caso (#20).
 
 **Onde está a documentação**
