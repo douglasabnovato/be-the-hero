@@ -332,13 +332,13 @@ No Windows com Node 24, `npm ci` na API já funciona sem as ferramentas de C++: 
 
 #### Publicação
 
-- Fora do ar. Em 16/11/2026, `https://be-the-hero-web.onrender.com` respondeu 404 (nenhum serviço com esse nome). O endereço antigo da API, `be-the-hero-api.onrender.com`, responde com a API de outro projeto; por isso o `render.yaml` usa `be-the-hero-ongs-api`. Para ver o projeto, rode localmente. Decisão na #15.
+- Fora do ar. Em 07/12/2026, `https://be-the-hero-web.onrender.com` e `https://be-the-hero-ongs-api.onrender.com` responderam 404 (nenhum serviço com esses nomes), como em 16/11/2026. O endereço antigo da API, `be-the-hero-api.onrender.com`, já respondeu com a API de outro projeto (16/11) e não respondeu em 20 s em 07/12; por isso o `render.yaml` usa `be-the-hero-ongs-api`. Para ver o projeto, rode localmente. Decisão na #15.
 - Hospedagem prevista: Render (API + site estático no mesmo `render.yaml`) com PostgreSQL no Neon, publicada a cada push na `master`. O app usa a API publicada via `EXPO_PUBLIC_API_URL`.
 - Passo a passo: [docs/DEPLOY.md](docs/DEPLOY.md).
 
-## Estado e próximos passos (ciclo de 18/11/2026)
+## Estado e próximos passos (19/11/2026, conferido em 07/12/2026)
 
-Projeto de estudo (N1): 9 de 10 critérios aplicáveis atendidos. Finalizado: sim. O critério 9 espera só o histórico dos bancos (#17, responsável). Os 2 alertas do Dependabot no app móvel (16/11/2026) estão aceitos na [ADR-06](docs/adr/0006-aceitar-alertas-de-desenvolvimento-do-dependabot.md), porque ficam nas ferramentas de build e de teste e não entram no app. A `master` está protegida, com os 4 jobs do CI exigidos.
+Projeto de estudo (N1): 9 de 10 critérios aplicáveis atendidos. Finalizado: sim. O critério 9 espera só o histórico dos bancos (#17, responsável). Alertas do Dependabot no app móvel: a [ADR-06](docs/adr/0006-aceitar-alertas-de-desenvolvimento-do-dependabot.md) aceitou 2 em 16/11/2026, mas em 07/12/2026 há **5 alertas abertos**, todos no `mobile/package-lock.json`: `cross-spawn` (1 alto, de 05/12), `minimatch` (1 alto e 1 médio, de 01/12, e 1 médio, de 16/11) e `glob` (1 médio, de 01/12). O `deepmerge` não está mais entre eles. O `npm audit --omit=dev` do app dá 14 (1 crítica, 2 altas e 11 moderadas, 07/12/2026). A decisão sobre os 4 alertas novos e sobre o audit é do responsável. A `master` está protegida, com os 4 jobs do CI exigidos.
 
 **O que foi feito**
 - Versão 2.0: rota que expunha os IDs de acesso removida, sessão com token e app voltando a compilar (#9).
@@ -346,13 +346,13 @@ Projeto de estudo (N1): 9 de 10 critérios aplicáveis atendidos. Finalizado: si
 - Ciclo de 07/11/2026: fluxo principal no navegador com Playwright, no job `e2e` do CI; contato pelo app com `wa.me` (#25, na `master` pelo #26).
 - Ciclo de 16/11/2026 (#30): axe nas 4 telas e teste de teclado no Playwright (#24); seed de demonstração e só dados fictícios nos testes (#29); `npm ci` da API no Windows sem compilar (#22); testes da API também no PostgreSQL no CI; testes de falta de rede e de espera no web; nome livre para a API no Render.
 - Ciclo de 18/11/2026: aviso de contatos públicos no cadastro (#34); seed que recusa banco remoto antes de migrar e binário do `better-sqlite3` conferido no CI (#36); versões do Expo 57 conferidas no CI (#35).
+- Tudo isso está na `master` desde 19/11/2026 (PR #43, `b45deb2`; [run 44526388198](https://github.com/douglasabnovato/be-the-hero/actions/runs/44526388198) com os 4 jobs verdes).
 
 **O que queremos fazer**
-- #15 Decidir a publicação no Render (responsável).
-- #17 Decidir o histórico com os bancos (responsável). Os alertas do Dependabot foram ligados em 16/11/2026.
-- Os 2 alertas que restam no app (`minimatch` e `deepmerge`) estão na [ADR-06](docs/adr/0006-aceitar-alertas-de-desenvolvimento-do-dependabot.md); revisar na migração para o Expo 58.
+- Os 5 alertas abertos do app (07/12/2026): decidir os 4 novos, ampliando a [ADR-06](docs/adr/0006-aceitar-alertas-de-desenvolvimento-do-dependabot.md) ou com uma ADR nova (responsável); revisar todos na migração para o Expo 58.
 - #33 Abrir o app móvel no emulador com a seed de demonstração.
-- #34, #35 e #36 feitas no ciclo de 18/11/2026; fecham no merge na `master`.
+- #44 Conferir as telas web na largura de celular com o axe.
+- **Com o responsável** (`depende-do-responsavel`): #15 decidir a publicação no Render; #17 decidir o histórico com os bancos; #31 (mesclar o ciclo de 16/11 na `master`) está cumprida pelo PR #43 e fica para ele fechar.
 - Fora do N1 (fechadas como não planejadas em 18/11/2026): filtro por UF no app (#18) e editar caso (#20).
 
 **Onde está a documentação**
