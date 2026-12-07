@@ -20,6 +20,8 @@ export default defineConfig({
   projects: [
     { name: "chromium", use: { ...devices["Desktop Chrome"] } },
     { name: "celular", use: { ...devices["Pixel 7"] } },
+    /* 320 px: a medida do reflow da WCAG 1.4.10 (R19 do #49) */
+    { name: "celular-320", use: { ...devices["Pixel 7"], viewport: { width: 320, height: 640 } } },
   ],
   webServer: [
     { command: "npm start --prefix ../backend", url: `http://localhost:${API_PORT}/health`, env: { SQLITE_FILE: sqliteFile, PORT: String(API_PORT), CORS_ORIGINS: `http://localhost:${WEB_PORT}` }, reuseExistingServer: !process.env.CI, timeout: 60_000 },
