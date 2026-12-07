@@ -338,7 +338,7 @@ No Windows com Node 24, `npm ci` na API já funciona sem as ferramentas de C++: 
 
 ## Estado e próximos passos (19/11/2026, conferido em 07/12/2026)
 
-Projeto de estudo (N1): 9 de 10 critérios aplicáveis atendidos. Finalizado: sim. O critério 9 espera só o histórico dos bancos (#17, responsável). Alertas do Dependabot no app móvel: a [ADR-06](docs/adr/0006-aceitar-alertas-de-desenvolvimento-do-dependabot.md) aceitou 2 em 16/11/2026, mas em 07/12/2026 há **5 alertas abertos**, todos no `mobile/package-lock.json`: `cross-spawn` (1 alto, de 05/12), `minimatch` (1 alto e 1 médio, de 01/12, e 1 médio, de 16/11) e `glob` (1 médio, de 01/12). O `deepmerge` não está mais entre eles. A decisão sobre os novos é do responsável. A `master` está protegida, com os 4 jobs do CI exigidos.
+Projeto de estudo (N1): 9 de 10 critérios aplicáveis atendidos. Finalizado: sim. O critério 9 espera só o histórico dos bancos (#17, responsável). Alertas do Dependabot no app móvel: a [ADR-06](docs/adr/0006-aceitar-alertas-de-desenvolvimento-do-dependabot.md) aceitou 2 em 16/11/2026, mas em 07/12/2026 há **5 alertas abertos**, todos no `mobile/package-lock.json`: `cross-spawn` (1 alto, de 05/12), `minimatch` (1 alto e 1 médio, de 01/12, e 1 médio, de 16/11) e `glob` (1 médio, de 01/12). O `deepmerge` não está mais entre eles. O `npm audit --omit=dev` do app dá 14 (1 crítica, 2 altas e 11 moderadas, 07/12/2026). A decisão sobre os 4 alertas novos e sobre o audit é do responsável. A `master` está protegida, com os 4 jobs do CI exigidos.
 
 **O que foi feito**
 - Versão 2.0: rota que expunha os IDs de acesso removida, sessão com token e app voltando a compilar (#9).
