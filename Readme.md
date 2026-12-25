@@ -338,7 +338,7 @@ No Windows com Node 24, `npm ci` na API já funciona sem as ferramentas de C++: 
 
 ## Estado e próximos passos (19/11/2026, conferido em 09/12/2026)
 
-Projeto de estudo (N1): 9 de 10 critérios aplicáveis atendidos. Finalizado: sim. O critério 9 espera só o histórico dos bancos (#17, responsável). Alertas do Dependabot no app móvel: a [ADR-06](docs/adr/0006-aceitar-alertas-de-desenvolvimento-do-dependabot.md) aceitou 2 em 16/11/2026, mas em 09/12/2026 há **11 alertas abertos**, todos no `mobile/package-lock.json` (1 crítico, 4 altos e 6 médios): `cross-spawn` 3 (#7, #10 crítico, #15), `minimatch` 4 (#3, #5, #6 alto, #11), `glob` 2 (#4, #8), `ws` 1 (#12, alto) e `terser` 1 (#14). 6 deles surgiram em 07/12/2026, no merge do PR #48 na `master`. O `deepmerge` não está mais entre eles. O `npm audit --omit=dev` do app dá 14 (1 crítica, 2 altas e 11 moderadas, 07/12/2026). A decisão sobre os 10 alertas sem ADR e sobre o audit é do responsável. A `master` está protegida, com os 4 jobs do CI exigidos.
+Projeto de estudo (N1): 9 de 10 critérios aplicáveis atendidos. Finalizado: sim. O critério 9 espera só o histórico dos bancos (#17, responsável). Alertas do Dependabot no app móvel: a [ADR-06](docs/adr/0006-aceitar-alertas-de-desenvolvimento-do-dependabot.md) aceitou 2 em 16/11/2026, mas em 25/12/2026 há **12 alertas abertos**, todos no `mobile/package-lock.json` (1 crítico, 4 altos e 7 médios): `cross-spawn` 3 (#7, #10 crítico, #15), `minimatch` 4 (#3, #5, #6 alto, #11), `glob` 2 (#4, #17), `ws` 1 (#12, alto), `terser` 1 (#14) e `semver` 1 (#16). 6 deles surgiram em 07/12/2026, no merge do PR #48 na `master`. O `deepmerge` não está mais entre eles. O `npm audit --omit=dev` do app dá 14 (1 crítica, 2 altas e 11 moderadas, 07/12/2026). A decisão sobre os 11 alertas sem ADR e sobre o audit é do responsável. A `master` está protegida, com os 4 jobs do CI exigidos.
 
 **O que foi feito**
 - Versão 2.0: rota que expunha os IDs de acesso removida, sessão com token e app voltando a compilar (#9).
@@ -349,7 +349,7 @@ Projeto de estudo (N1): 9 de 10 critérios aplicáveis atendidos. Finalizado: si
 - Tudo isso está na `master` desde 19/11/2026 (PR #43, `b45deb2`; [run 44526388198](https://github.com/douglasabnovato/be-the-hero/actions/runs/44526388198) com os 4 jobs verdes).
 
 **O que queremos fazer**
-- Os 11 alertas abertos do app (09/12/2026): decidir os 10 sem ADR, ampliando a [ADR-06](docs/adr/0006-aceitar-alertas-de-desenvolvimento-do-dependabot.md) ou com uma ADR nova (responsável); revisar todos na migração para o Expo 58.
+- Os 12 alertas abertos do app (25/12/2026): decidir os 11 sem ADR, ampliando a [ADR-06](docs/adr/0006-aceitar-alertas-de-desenvolvimento-do-dependabot.md) ou com uma ADR nova (responsável); revisar todos na migração para o Expo 58.
 - #33 Abrir o app móvel no emulador com a seed de demonstração.
 - #44 Conferir as telas web na largura de celular com o axe: feito na sprint (PR #49, 07/12/2026); falta chegar à `master`.
 - **Com o responsável** (`depende-do-responsavel`): #15 decidir a publicação no Render; #17 decidir o histórico com os bancos; a #31 (mesclar o ciclo de 16/11 na `master`) foi fechada em 07/12/2026.
