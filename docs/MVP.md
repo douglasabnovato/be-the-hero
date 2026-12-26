@@ -44,6 +44,7 @@ axe e teclado dentro do Playwright (#24); seed de demonstração e dados só fic
 
 ## Histórico
 
+- 25/12/2026, 21h20: correções compatíveis nos 3 `package-lock.json`, só na branch de trabalho; os alertas só fecham quando isso chegar à `master`. Nenhum critério muda.
 - 25/12/2026: 12 alertas abertos no app, 11 sem ADR. Resumo segue 9 de 10, porque o 9 já era Parcial. Finalizado de "sim" para "não": alerta sem decisão não fecha o MVP, a mesma régua dos outros projetos.
 - 22/12/2026: critério 8 com o run da `master` que já tem os projetos de celular (48615909258, 10/12/2026; #44). Situações, Resumo (9 de 10) e Finalizado sem mudança.
 - 09/12/2026: auditoria contra o código e o GitHub, sem mudar a contagem (9 de 10) nem o Finalizado. Critério 9: 11 alertas abertos no app (eram 5), 10 sem ADR (a ADR-06 cobre só o #3), 1 crítico e 4 altos; a decisão é do responsável. Critério 11 com o [run 47921729807](https://github.com/douglasabnovato/be-the-hero/actions/runs/47921729807) da sprint (e2e 9).
