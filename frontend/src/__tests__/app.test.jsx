@@ -36,7 +36,7 @@ describe("cadastro e logon", () => {
     renderAt("/register");
     await usuario.click(screen.getByRole("button", { name: "Cadastrar" }));
     await usuario.click(await screen.findByRole("button", { name: "Copiar ID" }));
-    expect(await screen.findByText("Não foi possível copiar. Selecione o ID acima e copie.")).toBeTruthy();
+    expect((await screen.findByRole("alert")).textContent).toBe("Não foi possível copiar. Selecione o ID acima e copie.");
   });
 
   it("cadastro avisa que os contatos da ONG ficam públicos (#34)", () => {

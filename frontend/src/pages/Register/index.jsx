@@ -57,7 +57,7 @@ export default function Register() {
             <p>Guarde seu ID de acesso. Ele é a sua senha para entrar:</p>
             <code>{createdId}</code>
             <button type="button" className="button" onClick={copy}>{copied === "ok" ? "ID copiado" : "Copiar ID"}</button>
-            {copied === "erro" && <p className="form-error">Não foi possível copiar. Selecione o ID acima e copie.</p>}
+            {copied === "erro" && <p className="form-error" role="alert">Não foi possível copiar. Selecione o ID acima e copie.</p>}
             <Link className="back-link" to="/">Ir para o logon</Link>
           </div>
         ) : (
