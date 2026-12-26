@@ -1,6 +1,6 @@
 /* Logon da ONG com o ID de acesso recebido no cadastro */
 import { useState } from "react";
-import { Link, useNavigate } from "react-router-dom";
+import { Link, useLocation, useNavigate } from "react-router-dom";
 import { FiLogIn } from "react-icons/fi";
 import { api } from "../../lib/api";
 import { saveSession } from "../../lib/session";
@@ -10,7 +10,8 @@ import "./styles.css";
 
 export default function Logon() {
   const [id, setId] = useState("");
-  const [error, setError] = useState("");
+  /* Quem vem de uma sessão vencida lê o motivo aqui */
+  const [error, setError] = useState(useLocation().state?.aviso || "");
   const [busy, setBusy] = useState(false);
   const navigate = useNavigate();
 

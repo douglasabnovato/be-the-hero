@@ -10,10 +10,10 @@ function onlyDigits(v) {
 }
 
 const ong = z.object({
-  name: z.string().trim().min(2, "Informe o nome da ONG.").max(80),
-  email: z.string().trim().toLowerCase().email("Informe um e-mail válido.").max(120),
+  name: z.string().trim().min(2, "Informe o nome da ONG.").max(80, "Nome da ONG: até 80 letras."),
+  email: z.string().trim().toLowerCase().email("Informe um e-mail válido.").max(120, "E-mail: até 120 letras."),
   whatsapp: z.string().transform(onlyDigits).refine((d) => d.length === 10 || d.length === 11, "WhatsApp com DDD: 10 ou 11 dígitos."),
-  city: z.string().trim().min(2, "Informe a cidade.").max(60),
+  city: z.string().trim().min(2, "Informe a cidade.").max(60, "Cidade: até 60 letras."),
   uf: z.string().trim().toUpperCase().refine((u) => UFS.includes(u), "UF inválida."),
 });
 
@@ -28,14 +28,14 @@ function parseMoney(v) {
 }
 
 const incident = z.object({
-  title: z.string().trim().min(3, "Informe o título do caso.").max(100),
-  description: z.string().trim().min(10, "Descreva o caso (mínimo de 10 caracteres).").max(1000),
+  title: z.string().trim().min(3, "Informe o título do caso.").max(100, "Título: até 100 letras."),
+  description: z.string().trim().min(10, "Descreva o caso (mínimo de 10 caracteres).").max(1000, "Descrição: até 1000 letras."),
   value: z.union([z.string(), z.number()]).transform(parseMoney)
     .refine((n) => Number.isFinite(n) && n > 0 && n <= 1_000_000, "Informe o valor em reais (ex.: 120,00)."),
 });
 
 const page = z.object({
-  page: z.coerce.number().int().min(1).max(10_000).default(1),
+  page: z.coerce.number({ error: "Página inválida." }).int("Página inválida.").min(1, "Página inválida.").max(10_000, "Página inválida.").default(1),
   uf: z.string().trim().toUpperCase().refine((u) => UFS.includes(u), "UF inválida.").optional(),
 });
 

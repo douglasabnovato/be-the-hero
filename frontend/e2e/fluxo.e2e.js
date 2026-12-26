@@ -36,6 +36,7 @@ test("ONG cadastra, entra, cria e exclui um caso", async ({ page, request }) => 
   await expect(concluido).toContainText("Cadastro concluído!");
   const id = (await concluido.locator("code").innerText()).trim();
   expect(id).toMatch(/^[0-9a-f]{8,}$/i);
+  await semViolacoes(page, "cadastro concluído");
 
   await concluido.getByRole("link", { name: "Ir para o logon" }).click();
   await page.getByLabel("ID da ONG").fill(id);
@@ -71,13 +72,14 @@ test("ONG cadastra, entra, cria e exclui um caso", async ({ page, request }) => 
 
 test("ID inexistente mostra o erro da API no logon", async ({ page }) => {
   await page.goto("/");
-  await page.getByLabel("ID da ONG").fill("naoexiste");
+  await page.getByLabel("ID da ONG").fill("0000000000000000"); /* formato certo, mas de nenhuma ONG */
   const resposta = page.waitForResponse((r) => r.url().endsWith("/sessions") && r.request().method() === "POST");
   await page.getByRole("button", { name: "Entrar" }).click();
   const r = await resposta;
   expect(r.status()).toBe(400);
   const { errors } = await r.json();
   await expect(page.getByRole("alert")).toHaveText(errors.join(" "));
+  expect(errors).toEqual(["Nenhuma ONG encontrada com esse ID."]);
   await expect(page).not.toHaveURL(/\/profile$/);
 });
 test("teclado: Tab chega ao ID, ao botão e ao link, com foco visível, e Enter abre o cadastro", async ({ page }) => {

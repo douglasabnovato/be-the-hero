@@ -6,7 +6,7 @@
 
 ### Projeto
 
-Um projeto para cadastrar heróis que poderão contribuir acessando o perfil.
+ONGs cadastram casos que precisam de ajuda, e quem quer ajudar encontra o caso e fala com a ONG.
 
 #### Tecnologias e Ferramentas
 
@@ -79,13 +79,13 @@ Um projeto para cadastrar heróis que poderão contribuir acessando o perfil.
 	"email":"contato@patas-ficticias.test",
 	"whatsapp":"00900000001",
 	"city":"Rio de Janeiro",
-	"uf":"Rio de Janeiro"
+	"uf":"RJ"
 }
 ````
 - [x] 1.10.2.3. Criar id: pacote crypto
 - [x] 1.10.2.4. Conexão com banco de dados 
 - [x] 1.10.2.4.1. corrigindo a criação das migration
-- [x] 1.11. Rota para listar todas as ongs: /ongs
+- [x] 1.11. Rota para listar todas as ongs: /ongs (removida na versão 2.0, porque expunha os IDs de acesso)
 - [x] 1.12. Controllers [ MVC ]: index (listar) e create (cadastrar) para as ongs
 - [x] 1.13.1. Cadastrar incidentes
 - [x] 1.13.2. Requisição: IncidentController.js
@@ -285,7 +285,7 @@ App móvel: Expo 57, React Native 0.86. O CI instala, testa e empacota para Andr
 - [x] 4.2.4.2.10. configurar em ong.spec.js 
 - [x] 4.2.4.2.11. executar as migrations dentro do bd de teste
 - [x] 4.2.4.2.12. testando rota de criação de ong 
-- [x] 4.3. Deploy
+- [x] 4.3. Deploy (aula do curso; hoje o projeto está fora do ar)
 - [x] 4.3.1. NodeJS: Heroku - aplicações de modelo
 - [x] 4.3.2. NodeJS: DigitalOcean - aplicação comercial
 - [x] 4.3.3. ReactJS: netlify - aplicação de modelo
@@ -304,7 +304,7 @@ App móvel: Expo 57, React Native 0.86. O CI instala, testa e empacota para Andr
 - [x] PostgreSQL em produção (Neon, gratuito) e SQLite no desenvolvimento, com as mesmas migrações
 - [x] Web em Vite 8 + React 18 (ID exibido na tela, sem `alert()`), acessível e responsivo
 - [x] App em Expo SDK 57 (antes não compilava: erro de sintaxe no estilo e texto fora de `<Text>`)
-- [x] Testes automatizados: 19 na API no SQLite (13 deles também no PostgreSQL), 8 no web, 3 no app e 3 de ponta a ponta no navegador na `master` e 9 na sprint, com 3 larguras (07/12/2026)
+- [x] Testes automatizados: 19 na API no SQLite (13 deles também no PostgreSQL), 8 no web, 3 no app e 9 de ponta a ponta no navegador, com 3 larguras, na `master` desde 10/12/2026
 
 Detalhes em [docs/ANALISE.md](docs/ANALISE.md), [docs/ARQUITETURA.md](docs/ARQUITETURA.md), [docs/PLANO-DE-ACAO.md](docs/PLANO-DE-ACAO.md) e [docs/DEPLOY.md](docs/DEPLOY.md).
 
@@ -318,12 +318,12 @@ npm run dev
 npm test       # 19 testes no SQLite (com TEST_DATABASE_URL=postgres://..., os 13 do api.test.js rodam no PostgreSQL)
 
 # Web (http://localhost:5173)
-cd frontend && cp .env.example .env && npm ci && npm run dev
+cd ../frontend && cp .env.example .env && npm ci && npm run dev
 npm test       # 8 testes
 npx playwright install chromium && npm run test:e2e   # fluxo principal no navegador, com axe e teclado; sobe a API (porta 3343) e o web (5183) sozinho
 
 # App (Expo Go no celular)
-cd mobile && cp .env.example .env && npm ci && npx expo start
+cd ../mobile && cp .env.example .env && npm ci && npx expo start
 npm test       # 3 testes
 npm run check  # versões conferidas contra o Expo 57 (também no CI)
 ```
@@ -351,7 +351,7 @@ Projeto de estudo (N1): 9 de 10 critérios aplicáveis atendidos. Finalizado: si
 **O que queremos fazer**
 - Os 11 alertas abertos do app (09/12/2026): decidir os 10 sem ADR, ampliando a [ADR-06](docs/adr/0006-aceitar-alertas-de-desenvolvimento-do-dependabot.md) ou com uma ADR nova (responsável); revisar todos na migração para o Expo 58.
 - #33 Abrir o app móvel no emulador com a seed de demonstração.
-- #44 Conferir as telas web na largura de celular com o axe: feito na sprint (PR #49, 07/12/2026); falta chegar à `master`.
+- #44 Conferir as telas web na largura de celular com o axe: feito e na `master` desde 10/12/2026 (PR #52).
 - **Com o responsável** (`depende-do-responsavel`): #15 decidir a publicação no Render; #17 decidir o histórico com os bancos; a #31 (mesclar o ciclo de 16/11 na `master`) foi fechada em 07/12/2026.
 - Fora do N1 (fechadas como não planejadas em 18/11/2026): filtro por UF no app (#18) e editar caso (#20).
 

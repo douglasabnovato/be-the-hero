@@ -99,6 +99,25 @@ describe("casos", () => {
     assert.equal(r.body.errors.length, 3);
   });
 
+  test("aceita a descrição e o valor no limite, também no PostgreSQL", async () => {
+    const c = await newOng({ name: "ONG Limite", uf: "rr" });
+    const r = await newIncident(c.token, { description: "a".repeat(1000), value: "1000000" });
+    assert.equal(r.status, 201, JSON.stringify(r.body));
+    const p = await request(app).get("/profile").set("Authorization", `Bearer ${c.token}`);
+    assert.equal(p.body[0].description.length, 1000);
+    assert.equal(p.body[0].value, 1_000_000);
+    assert.equal((await request(app).delete(`/incidents/${r.body.id}`).set("Authorization", `Bearer ${c.token}`)).status, 204);
+  });
+
+  test("texto longo demais e página inválida respondem em português", async () => {
+    const o = await request(app).post("/ongs").send({ ...ONG, name: "a".repeat(81), city: "b".repeat(61) });
+    assert.deepEqual(o.body.errors, ["Nome da ONG: até 80 letras.", "Cidade: até 60 letras."]);
+    assert.deepEqual((await request(app).get("/incidents?page=0")).body.errors, ["Página inválida."]);
+    const grande = await newIncident(a.token, { description: "a".repeat(30_000) });
+    assert.equal(grande.status, 413);
+    assert.deepEqual(grande.body.errors, ["Texto grande demais."]);
+  });
+
   test("lista pública paginada de 5 em 5 com X-Total-Count e dados de contato", async () => {
     for (let i = 0; i < 6; i += 1) await newIncident(b.token, { title: `Caso ${i}` });
     const p1 = await request(app).get("/incidents");
