@@ -4,7 +4,11 @@ Critérios, testes e medições: [docs/MVP.md](docs/MVP.md). O que falta: [issue
 
 ## Be The Hero
 
-![Be The Hero](/frontend/images/be-the-hero.jpg)
+<p align="center">
+  <img alt="Entrada no computador: o logotipo, o campo Seu ID, o botão Entrar, o link Não tenho cadastro e a ilustração de cinco pessoas abraçadas" src="./docs/imagens/tela-computador-2026-12-26.png" width="620">
+  <img alt="A entrada no celular, com o campo Seu ID e o botão Entrar" src="./docs/imagens/tela-celular-2026-12-26.png" width="190">
+</p>
+<p align="center"><sub>Capturas de 26/12/2026, da versão deste README rodando no computador, em 1366 px e 375 px.</sub></p>
 
 ### Projeto
 
