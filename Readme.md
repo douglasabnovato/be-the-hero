@@ -50,7 +50,7 @@ npx playwright install chromium && npm run test:e2e   # fluxo principal no naveg
 
 # App (Expo Go no celular)
 cd ../mobile && cp .env.example .env && npm ci && npx expo start
-npm test       # 3 testes
+npm test       # 3 testes e a conferência do fingerprint do Expo
 npm run check  # versões conferidas contra o Expo 57 (também no CI)
 ```
 
