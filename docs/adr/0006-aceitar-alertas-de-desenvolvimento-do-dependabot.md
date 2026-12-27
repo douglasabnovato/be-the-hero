@@ -1,6 +1,6 @@
 # ADR-06: Aceitar os alertas de desenvolvimento do Dependabot
 
-- **Status:** Aceita
+- **Status:** À espera do aceite do responsável (corrigido em 27/12/2026; antes dizia "Aceita"). A regra geral de 16/11/2026, citada abaixo, foi repassada; o responsável não aceitou estes alertas um a um.
 - **Data:** 16/11/2026
 - **Numeração:** segue as ADR-01 a ADR-05 da tabela em [`docs/ARQUITETURA.md`](../ARQUITETURA.md#4-adrs).
 
@@ -32,7 +32,7 @@ Não se fecha nem se dispensa alerta pela API. Esta ADR só registra a decisão.
 ## Consequências
 
 - O risco fica no ambiente de quem desenvolve e no CI (CLI do Expo e testes), não no site, na API nem no app empacotado.
-- Os alertas #3 e #1 seguem abertos no GitHub. O critério 9 do `docs/MVP.md` conta os dois como cobertos por esta ADR.
+- Os alertas #3 e #1 seguem abertos no GitHub. O critério 9 do `docs/MVP.md` lista o que ainda está aberto. O GitHub retirou o #1 depois; resta o #3, à espera do aceite.
 - A issue #38 fica com esta ADR como resposta à opção 3. O histórico dos bancos (#17, `depende-do-responsavel`) segue fora desta ADR.
 
 ## Quando revisar

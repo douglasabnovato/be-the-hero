@@ -284,7 +284,7 @@ App móvel: Expo 57, React Native 0.86. O CI instala, testa e empacota para Andr
 
 ## Estado e próximos passos (19/11/2026, conferido em 09/12/2026)
 
-Projeto de estudo (N1): 9 de 10 critérios aplicáveis atendidos. Finalizado: não, desde 25/12/2026. O critério 9 espera a decisão sobre 1 alerta e o histórico dos bancos (#17), os dois com o responsável. O lock desta versão corrige 10 dos 12 alertas do app abertos em 26/12/2026; ficam o nº 3 (`minimatch` 10.2.6, aceito na [ADR-06](adr/0006-aceitar-alertas-de-desenvolvimento-do-dependabot.md)) e o nº 11 (o mesmo pacote, sem decisão). A `master` está protegida, com os 4 jobs do CI exigidos.
+Projeto de estudo (N1): 9 de 10 critérios aplicáveis atendidos. Finalizado: não, desde 25/12/2026. O critério 9 espera a decisão sobre 2 alertas e o histórico dos bancos (#17), os dois com o responsável. O lock desta versão corrige 10 dos 12 alertas do app abertos em 26/12/2026; ficam o nº 3 (`minimatch` 10.2.6, na [ADR-06](adr/0006-aceitar-alertas-de-desenvolvimento-do-dependabot.md), à espera do aceite do responsável) e o nº 11 (o mesmo pacote, sem decisão). A `master` está protegida, com os 4 jobs do CI exigidos.
 
 **O que foi feito**
 - Versão 2.0: rota que expunha os IDs de acesso removida, sessão com token e app voltando a compilar (#9).
