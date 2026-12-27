@@ -47,7 +47,7 @@ Crie **um projeto no Neon só para este app** (`be-the-hero`), com o usuário e 
 1. Entrar em **neon.com** com a conta do GitHub.
 2. **New Project**: nome `be-the-hero`, região **AWS US West 2 (Oregon)**, a mesma padrão do Render. Não use um projeto que já tenha outro app.
 3. No projeto, botão **Connect**: desligar **Connection pooling** e copiar a string inteira, como veio.
-4. Conferir o formato: `postgresql://USUARIO:SENHA@ep-xxxx.us-west-2.aws.neon.tech/BANCO?sslmode=require&channel_binding=require`. O `sslmode=require` tem que ficar.
+4. Conferir o formato: `postgresql://USUARIO:SENHA@ep-xxxx.us-west-2.aws.neon.tech/BANCO?sslmode=require&channel_binding=require`. Troque `sslmode=require` por `sslmode=verify-full`: a conferência do certificado é a mesma de hoje, o aviso do `pg` no log some, e ela continua valendo quando o `pg` 9 mudar o sentido de `require`.
 5. Guardar a string no gerenciador de senhas. Ela vai só no painel do Render: não cole em issue, commit ou chat.
 
 ### Etapa 2 · Serviços no Render

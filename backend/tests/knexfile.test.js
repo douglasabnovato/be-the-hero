@@ -21,6 +21,12 @@ test("endereço como o Neon entrega: continua conferindo o certificado", () => {
   assert.notEqual(ssl.rejectUnauthorized, false);
 });
 
+test("endereço com sslmode=verify-full, como o guia pede: confere o certificado", () => {
+  const ssl = sslUsado(`${base}?sslmode=verify-full&channel_binding=require`);
+  assert.ok(ssl, "a conexão ficou sem TLS");
+  assert.notEqual(ssl.rejectUnauthorized, false);
+});
+
 test("DATABASE_SSL=false desliga o TLS, para o PostgreSQL local e o do CI", () => {
   assert.equal(sslUsado(base, { DATABASE_SSL: "false" }), false);
 });

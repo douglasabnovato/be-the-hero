@@ -3,3 +3,5 @@ node_modules/
 .expo-shared/
 .env
 ci-export/
+# pasta temporária do scripts/conferir-fingerprint.cjs
+conferir-fingerprint-*/
