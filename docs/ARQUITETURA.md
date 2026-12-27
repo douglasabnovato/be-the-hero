@@ -39,4 +39,4 @@ flowchart LR
 | ADR-03 | zod no lugar de celebrate | Mensagens em português e mesma lib dos outros projetos | celebrate/Joi |
 | ADR-04 | Vite + React Router 7 | CRA 3 descontinuado | Atualizar react-scripts |
 | ADR-05 | Expo SDK 57 + React Navigation 7 | SDK 38 não roda no Expo Go atual | Manter SDK 38 |
-| [ADR-06](adr/0006-aceitar-alertas-de-desenvolvimento-do-dependabot.md) | Aceitar os alertas de desenvolvimento do Dependabot (`minimatch` do `@expo/fingerprint` e `deepmerge` do `jest`) | Não entram no bundle do app nem no site. À espera do aceite do responsável: a regra de 16/11/2026 é geral | `overrides` para o `minimatch` 11 (versão maior que o Expo 57 não aceita) |
+| [ADR-06](adr/0006-aceitar-alertas-de-desenvolvimento-do-dependabot.md) | Aceitar os alertas de desenvolvimento do Dependabot (`minimatch` do `@expo/fingerprint` e `deepmerge` do `jest`) | Não entram no bundle do app nem no site. A regra de 16/11/2026 é geral, sem aceite alerta por alerta | Adotada em 27/12/2026 para o `minimatch`: `overrides` para a versão 11 (adendo da ADR) |
