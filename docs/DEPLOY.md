@@ -28,7 +28,7 @@ Guia para publicar a API e o painel web das ONGs sem custo. O app móvel (Expo) 
 
 - A API dorme depois de 15 min sem acesso e leva cerca de 1 min para acordar. O site estático não dorme.
 - As 750 horas mensais do Render são da conta inteira.
-- O Neon suspende o banco parado (acorda em cerca de 1 s) e dá 0,5 GB por projeto.
+- O Neon suspende o banco parado (acorda em cerca de 1 s) e dá 1 GB por projeto.
 
 ## 4. Segurança e dados pessoais
 
@@ -39,14 +39,15 @@ Guia para publicar a API e o painel web das ONGs sem custo. O app móvel (Expo) 
 
 ## 5. Passo a passo (responsável)
 
-### Etapa 1 · Banco no Neon, com usuário próprio do app
+### Etapa 1 · Banco no Neon, num projeto só para este app
+
+Crie **um projeto no Neon só para este app** (`be-the-hero`), com o usuário e o banco que já vêm nele. Os usuários criados no painel do Neon são administradores: leem e gravam em todos os bancos do mesmo projeto ([Neon, roles](https://neon.com/docs/manage/roles)). Com vários apps num projeto, a senha de um abriria os dados dos outros. O plano gratuito aceita 100 projetos, cada um com 1 GB e 100 horas de computação por mês ([Neon, planos](https://neon.com/docs/introduction/plans), lido em 27/12/2026).
 
 1. Entrar em **neon.com** com a conta do GitHub.
-2. Abrir o projeto do portfólio (ou **New Project**, região **AWS US West 2 (Oregon)**, a mesma do Render).
-3. **Branches → main → Roles → New Role**: nome `be_the_hero_app`. Copiar a senha mostrada só uma vez para o gerenciador de senhas.
-4. **Branches → main → Databases → New Database**: nome `be_the_hero`, **Owner** `be_the_hero_app`. Assim o usuário do app só é dono do banco dele.
-5. **Connect**: Branch `main`, Database `be_the_hero`, Role `be_the_hero_app`, **Connection pooling desligado**. Copiar a string.
-6. Conferir o formato: `postgresql://be_the_hero_app:SENHA@ep-xxxx.us-west-2.aws.neon.tech/be_the_hero?sslmode=require`. O `?sslmode=require` tem que ficar.
+2. **New Project**: nome `be-the-hero`, região **AWS US West 2 (Oregon)**, a mesma padrão do Render. Não use um projeto que já tenha outro app.
+3. No projeto, botão **Connect**: desligar **Connection pooling** e copiar a string inteira, como veio.
+4. Conferir o formato: `postgresql://USUARIO:SENHA@ep-xxxx.us-west-2.aws.neon.tech/BANCO?sslmode=require&channel_binding=require`. O `sslmode=require` tem que ficar.
+5. Guardar a string no gerenciador de senhas. Ela vai só no painel do Render: não cole em issue, commit ou chat.
 
 ### Etapa 2 · Serviços no Render
 
