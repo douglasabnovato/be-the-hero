@@ -36,6 +36,7 @@ Guia para publicar a API e o painel web das ONGs sem custo. O app móvel (Expo) 
 - **Não rode `npm run seed` em produção.** Os IDs da seed de demonstração são públicos. Com `DATABASE_URL` no ambiente ou no `.env`, o `npm run seed` sai com erro antes de qualquer migração (#36).
 - A lista pública mostra e-mail, WhatsApp e cidade da ONG; é o que permite o contato. A tela de cadastro avisa isso acima do botão (#34). Numa demonstração, cadastre só ONGs fictícias (`@exemplo.test`, DDD 00).
 - `AUTH_SECRET` e `DATABASE_URL` ficam só no painel do Render. Nunca no Git.
+- A API confere o certificado do banco, mesmo que o endereço venha sem `sslmode`. Não acrescente `uselibpqcompat=true` ao endereço: com ele, o `sslmode=require` deixa de conferir. `DATABASE_SSL=false` serve só para um PostgreSQL local.
 
 ## 5. Passo a passo (responsável)
 

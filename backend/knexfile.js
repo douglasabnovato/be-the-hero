@@ -9,7 +9,7 @@ const seeds = { directory: path.join(__dirname, "src", "database", "seeds") };
 /* Escolhe o banco pela variável de ambiente */
 function knexConfig(env = process.env) {
   if (env.DATABASE_URL) {
-    return { client: "pg", connection: { connectionString: env.DATABASE_URL, ssl: env.DATABASE_SSL === "false" ? false : { rejectUnauthorized: false } }, pool: { min: 0, max: 5 }, migrations, seeds };
+    return { client: "pg", connection: { connectionString: env.DATABASE_URL, ssl: env.DATABASE_SSL === "false" ? false : { rejectUnauthorized: true } }, pool: { min: 0, max: 5 }, migrations, seeds };
   }
   const filename = env.NODE_ENV === "test" ? ":memory:" : env.SQLITE_FILE || path.join(__dirname, "src", "database", "db.sqlite");
   return {
