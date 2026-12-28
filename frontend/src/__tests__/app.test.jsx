@@ -29,6 +29,16 @@ describe("cadastro e logon", () => {
     expect(screen.getByRole("button", { name: "Copiar ID" })).toBeTruthy();
   });
 
+  it("se não der para copiar o ID, a tela avisa", async () => {
+    routes["POST /ongs"] = [201, { id: "a1b2c3d4e5f60718" }];
+    const usuario = userEvent.setup();
+    vi.spyOn(navigator.clipboard, "writeText").mockRejectedValue(new Error("sem permissão"));
+    renderAt("/register");
+    await usuario.click(screen.getByRole("button", { name: "Cadastrar" }));
+    await usuario.click(await screen.findByRole("button", { name: "Copiar ID" }));
+    expect((await screen.findByRole("alert")).textContent).toBe("Não foi possível copiar. Selecione o ID acima e copie.");
+  });
+
   it("cadastro avisa que os contatos da ONG ficam públicos (#34)", () => {
     renderAt("/register");
     const aviso = screen.getByText("E-mail, WhatsApp e cidade ficam visíveis para quem quiser ajudar nos casos da ONG.");
@@ -92,6 +102,28 @@ describe("perfil", () => {
     await userEvent.click(within(item).getByRole("button", { name: "Excluir o caso Cadelinha" }));
     expect(screen.queryByText("Cadelinha")).toBeNull();
     expect(screen.getByRole("status").textContent).toBe("Caso excluído.");
+  });
+
+  it("sessão vencida ao excluir volta ao logon com o motivo", async () => {
+    routes["GET /profile"] = [200, [{ id: 7, title: "Cadelinha", description: "Cirurgia", value: 10 }]];
+    routes["DELETE /incidents/7"] = [401, { errors: ["Sessão expirada. Entre novamente com o ID da ONG."] }];
+    vi.spyOn(window, "confirm").mockReturnValue(true);
+    renderAt("/profile");
+    await userEvent.click(await screen.findByRole("button", { name: "Excluir o caso Cadelinha" }));
+    expect(await screen.findByRole("heading", { name: "Faça seu logon" })).toBeTruthy();
+    expect(screen.getByRole("alert").textContent).toBe("Sessão expirada. Entre novamente com o ID da ONG.");
+  });
+
+  it("sem rede, o perfil oferece tentar de novo e carrega", async () => {
+    const responder = globalThis.fetch;
+    globalThis.fetch = vi.fn(async () => { throw new TypeError("Failed to fetch"); });
+    renderAt("/profile");
+    const botao = await screen.findByRole("button", { name: "Tentar de novo" });
+    routes["GET /profile"] = [200, []];
+    globalThis.fetch = responder;
+    await userEvent.click(botao);
+    expect(await screen.findByText(/Nenhum caso ainda/)).toBeTruthy();
+    expect(screen.queryByRole("alert")).toBeNull();
   });
 });
 /* Fim de app.test.jsx */

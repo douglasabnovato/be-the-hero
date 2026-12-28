@@ -1,5 +1,7 @@
 # Análise — Be The Hero
 
+> **Registro histórico, de 28/09/2026.** Descreve o projeto naquela data; o que mudou depois não está aqui. O estado de hoje está em [MVP.md](MVP.md).
+
 ## 1. Especificação
 
 ONGs cadastram casos que precisam de ajuda financeira; heróis veem os casos no app e entram em contato por WhatsApp ou e-mail.

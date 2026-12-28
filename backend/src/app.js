@@ -104,6 +104,7 @@ function createApp({ db, config }) {
   /* Erro inesperado: registra e responde sem detalhes internos */
   app.use((err, req, res, next) => { // eslint-disable-line no-unused-vars
     if (err.type === "entity.parse.failed") return res.status(400).json({ errors: ["JSON inválido."] });
+    if (err.type === "entity.too.large") return res.status(413).json({ errors: ["Texto grande demais."] });
     console.error(err);
     return res.status(500).json({ errors: ["Erro interno. Tente novamente."] });
   });

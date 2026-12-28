@@ -2,8 +2,9 @@
 .register-container {
     width: 100%;
     max-width: 1120px;
-    height: 100vh;
+    min-height: 100vh;
     margin: 0 auto;
+    padding: 24px;
     display: flex;
     align-items: center;
     justify-content: center;    
@@ -18,6 +19,7 @@
     display: flex;
     justify-content: space-between;
     align-items: center;
+    gap: 32px;
 }
 
 .register-container .content section {
@@ -47,10 +49,7 @@
 
 .register-container .content form .input-group {
     display: flex;
-}
-
-.register-container .content form .input-group input + input {
-    margin-left: 8px;
+    gap: 8px;
 }
 
 .register-container .content form .input-group input.uf { width: 90px; flex-shrink: 0; }
@@ -58,8 +57,8 @@
 .register-container .content form .aviso-publico { margin-top: 16px; font-size: 15px; line-height: 22px; color: #41414d; }
 .register-container .created p { font-size: 18px; color: #41414d; }
 @media (max-width: 800px) {
-  .register-container { height: auto; min-height: 100vh; padding: 24px 16px; }
-  .register-container .content { flex-direction: column; align-items: stretch; padding: 32px 20px; gap: 32px; }
+  .register-container { padding: 24px 16px; }
+  .register-container .content { flex-direction: column; align-items: stretch; padding: 32px 20px; }
   .register-container .content section h1 { margin: 32px 0 16px; }
 }
 /* Fim de Register/styles.css */

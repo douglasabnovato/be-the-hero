@@ -16,13 +16,20 @@ export default function Profile() {
   /* Encerra a sessão */
   const logout = useCallback(() => { clearSession(); navigate("/"); }, [navigate]);
 
+  /* Sessão vencida: volta ao logon com o motivo (o api.js já apagou a sessão) */
+  const expired = useCallback((err) => navigate("/", { state: { aviso: err.message } }), [navigate]);
+  const [attempt, setAttempt] = useState(0);
+
+  /* Tenta carregar de novo depois de uma falha */
+  const retry = () => { setState({ loading: true, error: "", notice: "" }); setAttempt((n) => n + 1); };
+
   useEffect(() => {
     let alive = true;
     api("/profile")
       .then((list) => alive && (setIncidents(list), setState({ loading: false, error: "", notice: "" })))
-      .catch((err) => { if (!alive) return; if (err.status === 401) logout(); else setState({ loading: false, error: err.message, notice: "" }); });
+      .catch((err) => { if (!alive) return; if (err.status === 401) expired(err); else setState({ loading: false, error: err.message, notice: "", failed: true }); });
     return () => { alive = false; };
-  }, [logout]);
+  }, [expired, attempt]);
 
   /* Exclui um caso depois de confirmar */
   async function handleDelete(incident) {
@@ -32,6 +39,7 @@ export default function Profile() {
       setIncidents((list) => list.filter((i) => i.id !== incident.id));
       setState((s) => ({ ...s, error: "", notice: "Caso excluído." }));
     } catch (err) {
+      if (err.status === 401) return expired(err);
       setState((s) => ({ ...s, error: err.message, notice: "" }));
     }
   }
@@ -50,6 +58,7 @@ export default function Profile() {
         <h1>Casos cadastrados</h1>
         <p className="sr-only" role="status">{state.notice}</p>
         {state.error && <p className="form-error" role="alert">{state.error}</p>}
+        {state.failed && <button type="button" className="retry" onClick={retry}>Tentar de novo</button>}
         {state.loading ? <p role="status">Carregando casos…</p> : incidents.length === 0 && !state.error ? (
           <p className="empty">Nenhum caso ainda. <Link to="/incidents/new">Cadastre o primeiro</Link>.</p>
         ) : (

@@ -1,5 +1,7 @@
 # Avaliação — be-the-hero
 
+> **Registro histórico, de 30/10/2026.** Descreve o projeto naquela data; o que mudou depois não está aqui. O estado de hoje está em [MVP.md](MVP.md).
+
 > Data: 30/10/2026 · Base: `dedd929`. Teste automático em cópia limpa, no Windows com Node 24; links testados uma vez.
 
 ## Execução

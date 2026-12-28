@@ -23,7 +23,7 @@ export default function NewIncident() {
       await api("/incidents", { method: "POST", body: { title, description, value } });
       navigate("/profile");
     } catch (err) {
-      if (err.status === 401) return navigate("/");
+      if (err.status === 401) return navigate("/", { state: { aviso: err.message } });
       setError(err.message);
       setBusy(false);
     }

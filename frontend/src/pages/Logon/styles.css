@@ -2,8 +2,9 @@
 .logon-container {
     width: 100%;
     max-width: 1120px;
-    height: 100vh;
+    min-height: 100vh;
     margin: 0 auto;
+    padding: 24px;
     display: flex;
     align-items: center;
     justify-content: space-between;
@@ -26,7 +27,7 @@
 
 .logon-container img.heroes { max-width: 50%; height: auto; }
 @media (max-width: 800px) {
-  .logon-container { height: auto; min-height: 100vh; padding: 32px 24px; }
+  .logon-container { padding: 32px 24px; }
   .logon-container section.form { margin-right: 0; max-width: none; }
   .logon-container section.form form { margin-top: 48px; }
   .logon-container img.heroes { display: none; }
