@@ -284,7 +284,7 @@ App móvel: Expo 57, React Native 0.86. O CI instala, testa e empacota para Andr
 
 ## Estado e próximos passos (19/11/2026, conferido em 09/12/2026)
 
-Projeto de estudo (N1): 9 de 10 critérios aplicáveis atendidos. Finalizado: não, desde 25/12/2026. O critério 9 espera a decisão sobre 2 alertas e o histórico dos bancos (#17), os dois com o responsável. O lock desta versão corrige 10 dos 12 alertas do app abertos em 26/12/2026; ficam o nº 3 (`minimatch` 10.2.6, na [ADR-06](adr/0006-aceitar-alertas-de-desenvolvimento-do-dependabot.md), à espera do aceite do responsável) e o nº 11 (o mesmo pacote, sem decisão). A `master` está protegida, com os 4 jobs do CI exigidos.
+Projeto de estudo (N1): 9 de 10 critérios aplicáveis atendidos. Finalizado: não, desde 25/12/2026. O critério 9 espera a decisão sobre o histórico dos bancos (#17), com o responsável. O lock desta versão corrige os 12 alertas do app abertos em 26/12/2026. A `master` está protegida, com os 4 jobs do CI exigidos.
 
 **O que foi feito**
 - Versão 2.0: rota que expunha os IDs de acesso removida, sessão com token e app voltando a compilar (#9).
@@ -295,7 +295,7 @@ Projeto de estudo (N1): 9 de 10 critérios aplicáveis atendidos. Finalizado: n�
 - Tudo isso está na `master` desde 19/11/2026 (PR #43, `b45deb2`; [run 44526388198](https://github.com/douglasabnovato/be-the-hero/actions/runs/44526388198) com os 4 jobs verdes).
 
 **O que queremos fazer**
-- O alerta nº 11 do app (`minimatch` 10.2.6): decidir, ampliando a [ADR-06](adr/0006-aceitar-alertas-de-desenvolvimento-do-dependabot.md) ou com uma ADR nova (responsável); revisar na migração para o Expo 58.
+- O `overrides` do `minimatch` no app ([ADR-06](adr/0006-aceitar-alertas-de-desenvolvimento-do-dependabot.md)): rever na migração para o Expo 58.
 - #33 Abrir o app móvel no emulador com a seed de demonstração.
 - #44 Conferir as telas web na largura de celular com o axe: feito e na `master` desde 10/12/2026 (PR #52).
 - **Com o responsável** (`depende-do-responsavel`): #15 decidir a publicação no Render; #17 decidir o histórico com os bancos; a #31 (mesclar o ciclo de 16/11 na `master`) foi fechada em 07/12/2026.

@@ -8,7 +8,7 @@
     "android": "expo start --android",
     "ios": "expo start --ios",
     "check": "npx expo install --check",
-    "test": "jest"
+    "test": "jest && node scripts/conferir-fingerprint.cjs"
   },
   "dependencies": {
     "@expo/vector-icons": "^15.0.2",
@@ -31,5 +31,10 @@
   },
   "jest": {
     "preset": "jest-expo"
+  },
+  "overrides": {
+    "@expo/fingerprint": {
+      "minimatch": "^11.0.26"
+    }
   }
 }

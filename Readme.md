@@ -17,7 +17,7 @@ ONGs cadastram casos que precisam de ajuda, e quem quer ajudar encontra o caso e
 #### Tecnologias e Ferramentas
 
 - Front-end: Reactjs, HTML, CSS, Javascript, Google Fonts, Link, Axios
-- Back-end: Nodejs, Express, SQLite, Insomnia. Knex, crypto, Join, Cors,  Migration, Routes, Nodemon
+- Back-end: Nodejs, Express, SQLite, Insomnia. Knex, crypto, Join, Cors,  Migration, Routes
 
 ---
 
@@ -41,16 +41,16 @@ Detalhes em [docs/ANALISE.md](docs/ANALISE.md), [docs/ARQUITETURA.md](docs/ARQUI
 cd backend && cp .env.example .env && npm ci
 npm run seed   # opcional: 2 ONGs e 4 casos fictícios; entre no painel com o ID de0000000000a001 (recusa rodar com DATABASE_URL)
 npm run dev
-npm test       # 19 testes no SQLite (com TEST_DATABASE_URL=postgres://..., os 13 do api.test.js rodam no PostgreSQL)
+npm test       # API, no SQLite (com TEST_DATABASE_URL=postgres://..., o api.test.js roda no PostgreSQL)
 
 # Web (http://localhost:5173)
 cd ../frontend && cp .env.example .env && npm ci && npm run dev
-npm test       # 8 testes
+npm test       # web
 npx playwright install chromium && npm run test:e2e   # fluxo principal no navegador, com axe e teclado; sobe a API (porta 3343) e o web (5183) sozinho
 
 # App (Expo Go no celular)
 cd ../mobile && cp .env.example .env && npm ci && npx expo start
-npm test       # 3 testes
+npm test       # app, e a conferência do fingerprint do Expo
 npm run check  # versões conferidas contra o Expo 57 (também no CI)
 ```
 
